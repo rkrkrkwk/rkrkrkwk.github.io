@@ -1,248 +1,177 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>클라이언트 프로그래머 포트폴리오</title>
-    <style>
-        :root {
-            --bg-color: #121212;
-            --card-bg: #1e1e1e;
-            --card-hover: #292929;
-            --text-main: #e3e3e3;
-            --text-sub: #a0a0a0;
-            --border-color: #333333;
-            --accent-color: #ffffff;
-            --button-bg: #2d2d2d;
-            --button-hover: #3d3d3d;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>*{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>김동권 포트폴리오</title>
+<meta name="claude:search" content="게임 클라이언트 프로그래머 김동권의 다크테마 포트폴리오 사이트. Unity 솔로 RPG Project Fantasy의 시스템 설계, 코드, 개발 기록과 연락처를 소개한다.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: 한 열, 좌측 정렬. 소개 > 대표작 > 문제 해결 > 개발 기록 > 연락 */
+:root{color-scheme:dark;--bg:#0d0f14;--panel:#151922;--line:#272d3a;--fg:#e9ecf2;--muted:#9aa3b4;--accent:#7fb4ff;
+--sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font:16px/1.75 var(--sans);word-break:keep-all}
+.wrap{max-width:920px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 80px}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;font-size:14px}
+nav b{margin-right:auto;font-weight:600}
+a{color:inherit;text-underline-offset:4px}
+nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--fg)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header{padding:96px 0 80px}
+.role{font:500 13px var(--mono);color:var(--accent);letter-spacing:.08em}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.25;margin:14px 0 22px;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+header p{color:var(--muted);max-width:580px;margin:0 0 32px;font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{padding:10px 20px;border-radius:8px;border:1px solid var(--line);text-decoration:none;background:transparent;color:var(--fg);font:500 15px var(--sans);cursor:pointer}
+.btn.p{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+section{padding:56px 0;border-top:1px solid var(--line);scroll-margin-top:16px}
+h2{font-size:26px;margin:0 0 24px;line-height:1.35;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 14px}
+.facts{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;margin:24px 0 0}
+.facts dt{color:var(--muted)}.facts dd{margin:0;min-width:0}
+.meta{font:13px/1.6 var(--mono);color:var(--muted);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0}
+.sys{background:var(--panel);border-radius:10px;padding:18px 20px}
+.sys p{margin:0;color:var(--muted);font-size:15px;line-height:1.65}
+.steps{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:22px}
+.steps li{display:grid;grid-template-columns:70px 1fr;gap:16px}
+.steps span{color:var(--accent);font-weight:600}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figcaption{padding:10px 16px;border-bottom:1px solid var(--line);font:12px var(--mono);color:var(--muted);overflow-wrap:anywhere}
+pre{margin:0;padding:16px;overflow-x:auto;font:13px/1.65 var(--mono)}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.log time{font:13px/2 var(--mono);color:var(--muted)}
+code{font-family:var(--mono);font-size:.9em}
+footer{color:var(--muted);font-size:13px;padding-top:24px}
+@media(max-width:600px){header{padding:64px 0 56px}.grid{grid-template-columns:1fr}.steps li{grid-template-columns:1fr;gap:4px}.facts{grid-template-columns:72px 1fr}}
+.profile{border:0;padding:64px 0 56px}
+.profile h1{margin:10px 0 6px}
+.lead{font-size:21px;font-weight:500}
+.bio{color:var(--muted);max-width:620px}
+.mail{font-family:var(--mono);user-select:all;overflow-wrap:anywhere}
+.copy{margin-left:6px;padding:2px 10px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--muted);font:13px var(--sans);cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px}
+.card{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.thumb{aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(145deg,#1b2638,#10141d);color:var(--accent);font:500 20px var(--mono);letter-spacing:.3em}
+.card .body{padding:16px 18px;display:grid;gap:8px}
+.card h3,.card p{margin:0}.card p{color:var(--muted);font-size:15px}
+.tag{font:12px var(--mono);color:var(--muted)}.more{font-size:14px;color:var(--accent)}
+.top{padding:32px 0}
+.phead{padding-bottom:48px}.phead h2{font-size:36px;margin-bottom:10px}
+.note{color:var(--muted);font-size:14px}
+.sys h3{margin:0 0 6px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+<div class="wrap">
+<nav><b>김동권</b><a href="#home">홈</a></nav>
+<main id="home-view">
+<section class="profile">
+  <div class="role">GAME CLIENT PROGRAMMER</div>
+  <h1>김동권</h1>
+  <p class="lead">만들어 보고, 확장되는 구조로 바꿉니다.</p>
+  <p class="bio">Unity로 솔로 RPG를 만들고 있습니다. 먼저 동작하는 것을 만들고, 반복되는 부분이 보이면 기본형을 뽑아내 데이터를 쉽게 추가할 수 있는 시스템으로 바꿉니다.</p>
+  <dl class="facts">
+    <dt>직무</dt><dd>게임 클라이언트 프로그래머</dd>
+    <dt>기술</dt><dd>Unity, C#, Git</dd>
+    <dt>영역</dt><dd>프로그래밍, 게임 기획, 시나리오</dd>
+    <dt>학력</dt><dd>조선대학교 컴퓨터공학과 졸업</dd>
+    <dt>병역</dt><dd>육군 만기전역</dd>
+    <dt>이메일</dt><dd><span class="mail" id="mail">rkrkrkwk@gmail.com</span> <button class="copy" id="copy">복사</button></dd>
+    <dt>GitHub</dt><dd><a href="https://github.com/rkrkrkwk" target="_blank" rel="noopener">github.com/rkrkrkwk</a></dd>
+  </dl>
+</section>
+<section>
+  <h2>프로젝트</h2>
+  <div class="cards">
+    <a class="card" href="#project-fantasy">
+      <div class="thumb">FANTASY</div>
+      <div class="body"><h3>Project Fantasy</h3>
+      <p>플레이 방식에 따라 성장하고, 세계의 종말을 막아내는 판타지 RPG</p>
+      <span class="tag">Unity · C# · 개발 중</span><span class="more">자세히 보기 →</span></div>
+    </a>
+  </div>
+</section>
+</main>
+<main id="detail-view" hidden>
+<div class="top"><a class="btn" href="#home">← 프로젝트 목록</a></div>
+<div class="phead">
+  <h2>Project Fantasy</h2>
+  <div class="meta">판타지 RPG · 1인 개발 · 2025.08 ~ 개발 중 · Unity 2022.3 · C# 약 2,900줄</div>
+  <p>스카이림처럼 플레이어가 어떻게 플레이하느냐에 따라 캐릭터가 성장하는 2D 판타지 RPG입니다. 현재 프로토타입 단계로, 아트 작업 전에 핵심 시스템을 먼저 만들고 있습니다.</p>
+  <a class="btn" href="https://github.com/rkrkrkwk/Project_Fantasy/tree/master" target="_blank" rel="noopener">GitHub에서 코드 보기</a>
+</div>
+<section>
+  <h2>게임 기획</h2>
+  <p class="note">목표로 하는 플레이 방식입니다. 아래 내용에는 아직 구현 전인 기능이 포함되어 있습니다.</p>
+  <div class="grid">
+    <div class="sys"><h3>행동으로 얻는 스킬</h3><p>스킬마다 행동 조건이 있고, 플레이 중 조건을 충족하면 해당 스킬을 획득합니다.</p></div>
+    <div class="sys"><h3>숙련도 성장</h3><p>획득한 스킬은 숙련도를 올려 강화합니다. 자주 쓰는 방식이 곧 캐릭터의 개성이 됩니다.</p></div>
+    <div class="sys"><h3>다각화된 장비 강화</h3><p>장비를 한 가지 길이 아닌 여러 방식으로 강화해 다양한 빌드를 만듭니다.</p></div>
+    <div class="sys"><h3>종말과 회귀</h3><p>세계에는 여러 종말 요소가 있고, 이를 막아야 게임오버를 피할 수 있습니다. 종말이 일어나면 이벤트와 함께 이전으로 돌아갑니다.</p></div>
+  </div>
+</section>
+<section>
+  <h2>현재 작업한 시스템</h2>
+  <div class="grid">
+    <div class="sys"><h3>스킬</h3><p>ScriptableObject 기반 스킬 데이터, ID 조회, 키 슬롯 연동, 투사체와 베기 타입</p></div>
+    <div class="sys"><h3>인벤토리 · 장비</h3><p>아이템 획득과 보관, 장비 착용, 장비에 따른 스킬 부여와 해제</p></div>
+    <div class="sys"><h3>엔티티</h3><p>ID로 불러오는 몬스터 데이터, 배회와 추적 이동, 확률 기반 아이템 드롭</p></div>
+    <div class="sys"><h3>스탯 · UI</h3><p>기본 수치와 아이템 수치를 분리한 스탯 모델, 상태창과 스킬 설정 화면</p></div>
+  </div>
+</section>
+<section>
+  <h2>문제 해결: 데이터를 추가할 때 코드를 고치지 않기</h2>
+  <ul class="steps">
+    <li><span>문제</span><div>처음에는 필요한 것을 하드코딩으로 만들었습니다. 콘텐츠가 많은 RPG에서 이 방식은 데이터를 추가하고 관리하기 어려웠습니다.</div></li>
+    <li><span>해결</span><div>하드코딩한 코드를 바탕으로 기본형 <code>SkillData</code>를 정의하고, 전역 <code>SkillDatabase</code>가 폴더 안의 모든 데이터를 읽어 ID로 등록하게 했습니다. 중복 ID는 등록 단계에서 경고합니다.</div></li>
+    <li><span>결과</span><div>새 스킬 데이터는 <code>Resources/Skill</code>에 에셋을 추가하면 등록됩니다. 등록 코드는 수정할 필요가 없습니다. 몬스터 데이터(<code>EntityDatabase</code>)에도 같은 방식을 적용했습니다.</div></li>
+  </ul>
+  <figure>
+    <figcaption>Assets/Script/Skill/SkillDatabase.cs</figcaption>
+<pre><code>skillList = Resources.LoadAll&lt;SkillData&gt;("Skill")
+    .OrderBy(skill =&gt; skill.skillId).ToList();
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-        }
+foreach (SkillData skill in skillList)
+{
+    if (SkillLookup.ContainsKey(skill.skillId))
+    {
+        Debug.LogWarning($"Duplicate skill ID detected: {skill.skillId} ...");
+        continue;
+    }
+    SkillLookup[skill.skillId] = skill;
+}</code></pre>
+  </figure>
+</section>
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-            padding-bottom: 60px;
-        }
+<section>
+  <h2>개발 기록</h2>
+  <ul class="log">
+    <li><time>2025.08</time><div>프로젝트 시작. 플레이어 이동, 카메라, 적 이동</div></li>
+    <li><time>2025.09</time><div>플레이어 회전, 스킬 시스템</div></li>
+    <li><time>2025.10</time><div>스탯과 UI, 인벤토리</div></li>
+    <li><time>2025.11</time><div>장비 시스템</div></li>
+    <li><time>2026.03</time><div>스킬 키 설정과 키 연동</div></li>
+    <li><time>2026.09</time><div>새 버전으로 개편</div></li>
+    <li><time>2026.10</time><div>베기(Slash) 스킬</div></li>
+    <li><time>2026.11</time><div>엔티티 기본 오브젝트</div></li>
+  </ul>
+</section>
 
-        a {
-            color: var(--text-main);
-            text-decoration: none;
-        }
-
-        .container {
-            max-width: 850px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* 헤더 / 프로필 */
-        header {
-            padding: 50px 0 30px 0;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .role-badge {
-            display: inline-block;
-            background: var(--button-bg);
-            color: var(--text-sub);
-            padding: 4px 12px;
-            border-radius: 4px;
-            font-size: 0.85rem;
-            margin-bottom: 12px;
-            border: 1px solid var(--border-color);
-        }
-
-        h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 15px;
-            color: var(--accent-color);
-        }
-
-        .profile-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 20px;
-            margin-top: 15px;
-        }
-
-        .profile-card h3 {
-            font-size: 1rem;
-            color: var(--text-sub);
-            margin-bottom: 12px;
-        }
-
-        .profile-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 12px;
-        }
-
-        .profile-item {
-            font-size: 0.9rem;
-            color: var(--text-sub);
-        }
-
-        .profile-item strong {
-            color: var(--text-main);
-            display: inline-block;
-            width: 75px;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 12px;
-            margin-top: 20px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--button-bg);
-            color: var(--text-main);
-            padding: 8px 16px;
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
-            font-size: 0.9rem;
-            transition: background 0.2s;
-        }
-
-        .btn:hover {
-            background: var(--button-hover);
-        }
-
-        /* 섹션 */
-        section {
-            padding: 35px 0;
-        }
-
-        .section-title {
-            font-size: 1.3rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            color: var(--accent-color);
-        }
-
-        /* 프로젝트 카드 */
-        .project-link-card {
-            display: block;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 20px;
-            transition: background 0.2s, border-color 0.2s;
-        }
-
-        .project-link-card:hover {
-            background: var(--card-hover);
-            border-color: #555555;
-        }
-
-        .project-card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-
-        .project-title {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--accent-color);
-        }
-
-        .arrow-icon {
-            color: var(--text-sub);
-            font-size: 0.9rem;
-        }
-
-        .system-list {
-            list-style: none;
-            margin-top: 10px;
-        }
-
-        .system-list li {
-            position: relative;
-            padding-left: 16px;
-            margin-bottom: 6px;
-            color: var(--text-sub);
-            font-size: 0.9rem;
-        }
-
-        .system-list li::before {
-            content: "•";
-            position: absolute;
-            left: 0;
-            color: var(--text-sub);
-        }
-
-        .system-list strong {
-            color: var(--text-main);
-        }
-
-        footer {
-            margin-top: 40px;
-            text-align: center;
-            color: var(--text-sub);
-            font-size: 0.8rem;
-        }
-    </style>
-</head>
-<body>
-
-    <div class="container">
-        <header>
-            <span class="role-badge">Unity Client Programmer</span>
-            <h1>포트폴리오</h1>
-
-            <div class="profile-card">
-                <h3>Profile</h3>
-                <div class="profile-grid">
-                    <div class="profile-item"><strong>이름</strong> 김동권</div>
-                    <div class="profile-item"><strong>이메일</strong> rkrkrkwk@gmail.com</div>
-                    <div class="profile-item"><strong>연락처</strong> 010-9203-7214</div>
-                    <div class="profile-item"><strong>기술 스택</strong> Unity, C#, Git</div>
-                </div>
-            </div>
-
-            <div class="social-links">
-                <a href="https://github.com/rkrkrkwk" target="_blank" class="btn">
-                    GitHub Repository
-                </a>
-            </div>
-        </header>
-
-        <section id="project">
-            <h2 class="section-title">프로젝트 목록</h2>
-            
-            <a href="project-detail.html" class="project-link-card">
-                <div class="project-card-header">
-                    <h3 class="project-title">1인 개발 오픈월드 2D RPG 프로젝트</h3>
-                    <span class="arrow-icon">상세보기 &rarr;</span>
-                </div>
-                
-                <ul class="system-list">
-                    <li><strong>개요:</strong> 웹툰 스타일 전생 게임 경험과 높은 자유도를 지향하는 싱글 플레이 RPG</li>
-                    <li><strong>아키텍처:</strong> ScriptableObject 기반 데이터 구조 및 이벤트 기반 코어 로직 설계</li>
-                    <li><strong>구현 완료 시스템:</strong> 인벤토리, 스탯, 스킬, 아이템, 장비 시스템 및 데이터 구조 설계 완료 (기여도 100%)</li>
-                </ul>
-            </a>
-        </section>
-
-        <footer>
-            <p>© Portfolio. Dark Theme.</p>
-        </footer>
-    </div>
-
-</body>
+</main>
+<footer>© 2026 김동권</footer>
+</div>
+<script>
+document.getElementById('copy').addEventListener('click',e=>{
+  const b=e.currentTarget,sel=()=>{getSelection().selectAllChildren(document.getElementById('mail'));b.textContent='주소를 선택했어요'};
+  try{navigator.clipboard.writeText('rkrkrkwk@gmail.com').then(()=>b.textContent='복사했어요',sel)}catch(_){sel()}
+});
+function route(){const d=location.hash==='#project-fantasy';document.getElementById('home-view').hidden=d;document.getElementById('detail-view').hidden=!d;scrollTo({top:0,behavior:'instant'})}
+addEventListener('hashchange',route);route();
+</script>
 </html>
